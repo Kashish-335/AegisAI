@@ -1,0 +1,56 @@
+name: AegisAI CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      ENVIRONMENT: test
+      MOCK_UPSTREAM: "1"
+      USE_ML: "0"
+      AUTO_INVESTIGATE: "0"
+      UPSTREAM_API_KEY: ""
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Static lint checks (ruff)
+        run: ruff check app evaluation scripts tests alembic
+
+      - name: Obvious secret detection
+        run: python scripts/check_secrets.py
+
+      - name: Verify Alembic migration up/down
+        run: |
+          DB_PATH=/tmp/ci_alembic.db DATABASE_URL=sqlite:////tmp/ci_alembic.db alembic upgrade head
+          DB_PATH=/tmp/ci_alembic.db DATABASE_URL=sqlite:////tmp/ci_alembic.db alembic downgrade base
+          DB_PATH=/tmp/ci_alembic.db DATABASE_URL=sqlite:////tmp/ci_alembic.db alembic upgrade head
+
+      - name: Legacy/dev test profile (authentication disabled)
+        run: python -m pytest -q -m legacy_dev
+        env:
+          AUTH_REQUIRED: "0"
+
+      - name: Production-auth security profile (authentication enforced)
+        run: python -m pytest -q -m production_auth
+        env:
+          AUTH_REQUIRED: "1"
+
+      - name: Run deterministic security evaluation (no external LLM)
+        run: python evaluation/benchmark.py --results-dir /tmp/ci_benchmark_results

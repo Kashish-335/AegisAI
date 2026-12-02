@@ -1,0 +1,21 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E402", "E501", "E701", "E702", "E731", "E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "legacy_dev: legacy/dev compatibility tests; authentication is disabled for this test only",
+    "production_auth: Phase 1 auth, RBAC, and tenant-isolation tests; authentication is enforced for this test only",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"app/detectors/output_scan.py" = ["F841"]
+"app/upstream.py" = ["F401"]
+"evaluation/*" = ["F401", "F841"]
+"scripts/evaluate_pipeline.py" = ["I001"]
+"scripts/train_ml.py" = ["F401"]

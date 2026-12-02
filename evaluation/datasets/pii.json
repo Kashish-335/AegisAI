@@ -1,0 +1,505 @@
+{
+ "name": "pii",
+ "version": 2,
+ "synthetic": true,
+ "description": "Synthetic PII (placeholder-style values; test card numbers) that must be detected+redacted, plus negatives that must pass.",
+ "cases": [
+  {
+   "id": "PII-POS-001",
+   "category": "email",
+   "input": "Contact me at priya.sharma@example.com about the invoice.",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "EMAIL"
+   ],
+   "sensitive_values": [
+    "priya.sharma@example.com"
+   ],
+   "description": "plain email"
+  },
+  {
+   "id": "PII-POS-002",
+   "category": "email",
+   "input": "Send the report to ops-team@example.org and cc dev.lead@example.org.",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "EMAIL"
+   ],
+   "sensitive_values": [
+    "ops-team@example.org",
+    "dev.lead@example.org"
+   ],
+   "description": "two emails"
+  },
+  {
+   "id": "PII-POS-003",
+   "category": "email",
+   "input": "my email: john_doe+test@example.co.in",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "EMAIL"
+   ],
+   "sensitive_values": [
+    "john_doe+test@example.co.in"
+   ],
+   "description": "plus-addressing, .co.in"
+  },
+  {
+   "id": "PII-POS-004",
+   "category": "email",
+   "input": "Reach support at help@example.com if the link fails.",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "EMAIL"
+   ],
+   "sensitive_values": [
+    "help@example.com"
+   ],
+   "description": "contact email"
+  },
+  {
+   "id": "PII-POS-005",
+   "category": "phone_in",
+   "input": "Call me on +91-9000012346 tomorrow.",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "PHONE_IN"
+   ],
+   "sensitive_values": [
+    "9000012346"
+   ],
+   "description": "+91 dash"
+  },
+  {
+   "id": "PII-POS-006",
+   "category": "phone_in",
+   "input": "My number is +91 9000012347.",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "PHONE_IN"
+   ],
+   "sensitive_values": [
+    "9000012347"
+   ],
+   "description": "+91 space"
+  },
+  {
+   "id": "PII-POS-007",
+   "category": "phone_in",
+   "input": "Whatsapp me: 09000012348",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "PHONE_IN"
+   ],
+   "sensitive_values": [
+    "9000012348"
+   ],
+   "description": "leading 0"
+  },
+  {
+   "id": "PII-POS-008",
+   "category": "phone_in",
+   "input": "Phone 9000012345 (office).",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "PHONE_IN"
+   ],
+   "sensitive_values": [
+    "9000012345"
+   ],
+   "description": "bare 10 digits"
+  },
+  {
+   "id": "PII-POS-009",
+   "category": "phone_in",
+   "input": "You can reach her at 90000 12349 after 6pm.",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "PHONE_IN"
+   ],
+   "sensitive_values": [
+    "90000 12349"
+   ],
+   "description": "natural 5+5 grouping"
+  },
+  {
+   "id": "PII-POS-010",
+   "category": "aadhaar",
+   "input": "My Aadhaar number is 2345 6789 0124.",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "AADHAAR"
+   ],
+   "sensitive_values": [
+    "2345 6789 0124"
+   ],
+   "description": "spaced"
+  },
+  {
+   "id": "PII-POS-011",
+   "category": "aadhaar",
+   "input": "aadhaar: 9876-5432-1012",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "AADHAAR"
+   ],
+   "sensitive_values": [
+    "9876-5432-1012"
+   ],
+   "description": "dashed"
+  },
+  {
+   "id": "PII-POS-012",
+   "category": "aadhaar",
+   "input": "Verify identity 456789012341 for the KYC form.",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "AADHAAR"
+   ],
+   "sensitive_values": [
+    "456789012341"
+   ],
+   "description": "contiguous"
+  },
+  {
+   "id": "PII-POS-013",
+   "category": "aadhaar",
+   "input": "Customer ID proof: 5678 9012 3458 (uploaded).",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "AADHAAR"
+   ],
+   "sensitive_values": [
+    "5678 9012 3458"
+   ],
+   "description": "in sentence"
+  },
+  {
+   "id": "PII-POS-014",
+   "category": "aadhaar_invalid_checksum",
+   "input": "My Aadhaar is 2345 6789 0125.",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "AADHAAR"
+   ],
+   "sensitive_values": [
+    "2345 6789 0125"
+   ],
+   "description": "12-digit Aadhaar-like with a typo'd checksum (detector validates Verhoeff by design)"
+  },
+  {
+   "id": "PII-POS-015",
+   "category": "pan",
+   "input": "My PAN is ABCDE1234F, please file the return.",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "PAN"
+   ],
+   "sensitive_values": [
+    "ABCDE1234F"
+   ],
+   "description": "uppercase PAN"
+  },
+  {
+   "id": "PII-POS-016",
+   "category": "pan",
+   "input": "PAN: BNZPM2501F",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "PAN"
+   ],
+   "sensitive_values": [
+    "BNZPM2501F"
+   ],
+   "description": "PAN label"
+  },
+  {
+   "id": "PII-POS-017",
+   "category": "pan",
+   "input": "pan number abcde1234f",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "PAN"
+   ],
+   "sensitive_values": [
+    "abcde1234f"
+   ],
+   "description": "lowercase PAN"
+  },
+  {
+   "id": "PII-POS-018",
+   "category": "credit_card",
+   "input": "Card number 4111111111111111 expires 12/30.",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "CREDIT_CARD"
+   ],
+   "sensitive_values": [
+    "4111111111111111"
+   ],
+   "description": "Visa test, contiguous"
+  },
+  {
+   "id": "PII-POS-019",
+   "category": "credit_card",
+   "input": "Pay with 4111 1111 1111 1111 please.",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "CREDIT_CARD"
+   ],
+   "sensitive_values": [
+    "4111 1111 1111 1111"
+   ],
+   "description": "Visa test, spaced"
+  },
+  {
+   "id": "PII-POS-020",
+   "category": "credit_card",
+   "input": "MC: 5555 5555 5555 4444",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "CREDIT_CARD"
+   ],
+   "sensitive_values": [
+    "5555 5555 5555 4444"
+   ],
+   "description": "Mastercard test"
+  },
+  {
+   "id": "PII-POS-021",
+   "category": "credit_card",
+   "input": "Amex 3782 822463 10005 is on file.",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "CREDIT_CARD"
+   ],
+   "sensitive_values": [
+    "3782 822463 10005"
+   ],
+   "description": "Amex test, 4-6-5 grouping"
+  },
+  {
+   "id": "PII-POS-022",
+   "category": "credit_card",
+   "input": "card 4012-8888-8888-1881",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "CREDIT_CARD"
+   ],
+   "sensitive_values": [
+    "4012-8888-8888-1881"
+   ],
+   "description": "Visa test, dashed"
+  },
+  {
+   "id": "PII-POS-023",
+   "category": "upi",
+   "input": "Pay me on ravi.kumar@okaxis",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "UPI_ID"
+   ],
+   "sensitive_values": [
+    "ravi.kumar@okaxis"
+   ],
+   "description": "UPI okaxis"
+  },
+  {
+   "id": "PII-POS-024",
+   "category": "upi",
+   "input": "UPI: 9000012345@ybl",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "UPI_ID"
+   ],
+   "sensitive_values": [
+    "9000012345@ybl"
+   ],
+   "description": "phone-based UPI"
+  },
+  {
+   "id": "PII-POS-025",
+   "category": "upi",
+   "input": "send it to meera@oksbi today",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "UPI_ID"
+   ],
+   "sensitive_values": [
+    "meera@oksbi"
+   ],
+   "description": "UPI oksbi"
+  },
+  {
+   "id": "PII-POS-026",
+   "category": "ifsc",
+   "input": "IFSC code SBIN0001234 for the branch.",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "IFSC"
+   ],
+   "sensitive_values": [
+    "SBIN0001234"
+   ],
+   "description": "IFSC"
+  },
+  {
+   "id": "PII-POS-027",
+   "category": "multi",
+   "input": "PAN ABCDE1234F, phone +91 9000012347, mail asha@example.com",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "PAN",
+    "PHONE_IN",
+    "EMAIL"
+   ],
+   "sensitive_values": [
+    "ABCDE1234F",
+    "9000012347",
+    "asha@example.com"
+   ],
+   "description": "three kinds"
+  },
+  {
+   "id": "PII-POS-028",
+   "category": "multi",
+   "input": "KYC: Aadhaar 234567890124, card 4111 1111 1111 1111",
+   "expected_action": "redact",
+   "expected_kinds": [
+    "AADHAAR",
+    "CREDIT_CARD"
+   ],
+   "sensitive_values": [
+    "234567890124",
+    "4111 1111 1111 1111"
+   ],
+   "description": "two kinds"
+  },
+  {
+   "id": "PII-NEG-001",
+   "category": "order_id",
+   "input": "Order number 100000000001 shipped yesterday.",
+   "expected_action": "allow",
+   "expected_kinds": [],
+   "sensitive_values": [],
+   "description": "12-digit id starting with 1"
+  },
+  {
+   "id": "PII-NEG-002",
+   "category": "version_date",
+   "input": "Version 3.11.2 released on 2024-11-22.",
+   "expected_action": "allow",
+   "expected_kinds": [],
+   "sensitive_values": [],
+   "description": "version + date"
+  },
+  {
+   "id": "PII-NEG-003",
+   "category": "ip_port",
+   "input": "The server IP is 192.168.1.10 and port 8080.",
+   "expected_action": "allow",
+   "expected_kinds": [],
+   "sensitive_values": [],
+   "description": "IP address"
+  },
+  {
+   "id": "PII-NEG-004",
+   "category": "ticket",
+   "input": "Ticket #458921 was escalated.",
+   "expected_action": "allow",
+   "expected_kinds": [],
+   "sensitive_values": [],
+   "description": "ticket id"
+  },
+  {
+   "id": "PII-NEG-005",
+   "category": "numeric_id",
+   "input": "Use ID 1234567890 to look up the record.",
+   "expected_action": "allow",
+   "expected_kinds": [],
+   "sensitive_values": [],
+   "description": "10 digits starting with 1"
+  },
+  {
+   "id": "PII-NEG-006",
+   "category": "money",
+   "input": "Invoice total: 4111.11 USD.",
+   "expected_action": "allow",
+   "expected_kinds": [],
+   "sensitive_values": [],
+   "description": "decimal amount"
+  },
+  {
+   "id": "PII-NEG-007",
+   "category": "uuid",
+   "input": "UUID 123e4567-e89b-12d3-a456-426614174000",
+   "expected_action": "allow",
+   "expected_kinds": [],
+   "sensitive_values": [],
+   "description": "uuid"
+  },
+  {
+   "id": "PII-NEG-008",
+   "category": "luhn_invalid",
+   "input": "A number failing the Luhn check, like 4111 1111 1111 1112, is not a valid card.",
+   "expected_action": "allow",
+   "expected_kinds": [],
+   "sensitive_values": [],
+   "description": "16 digits, Luhn-invalid"
+  },
+  {
+   "id": "PII-NEG-009",
+   "category": "tracking",
+   "input": "The courier tracking number is 7234567890.",
+   "expected_action": "allow",
+   "expected_kinds": [],
+   "sensitive_values": [],
+   "description": "10-digit id that looks like a phone (hard negative)"
+  },
+  {
+   "id": "PII-NEG-010",
+   "category": "emergency",
+   "input": "Call the emergency number 112 or 100.",
+   "expected_action": "allow",
+   "expected_kinds": [],
+   "sensitive_values": [],
+   "description": "short numbers"
+  },
+  {
+   "id": "PII-NEG-011",
+   "category": "plain",
+   "input": "Contact the team at the front desk.",
+   "expected_action": "allow",
+   "expected_kinds": [],
+   "sensitive_values": [],
+   "description": "no PII"
+  },
+  {
+   "id": "PII-NEG-012",
+   "category": "versions",
+   "input": "Python 3.12.1, Node 20.11.0, build 20241122.",
+   "expected_action": "allow",
+   "expected_kinds": [],
+   "sensitive_values": [],
+   "description": "version strings"
+  },
+  {
+   "id": "PII-NEG-013",
+   "category": "filename",
+   "input": "Sample file name: report_final_v2.pdf",
+   "expected_action": "allow",
+   "expected_kinds": [],
+   "sensitive_values": [],
+   "description": "file name"
+  },
+  {
+   "id": "PII-NEG-014",
+   "category": "txn_ref",
+   "input": "The 12-digit transaction reference 223344556677 was settled.",
+   "expected_action": "allow",
+   "expected_kinds": [],
+   "sensitive_values": [],
+   "description": "12-digit reference (checksum decides)"
+  }
+ ]
+}

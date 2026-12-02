@@ -1,0 +1,13 @@
+{
+  "note": "SHA-256 of frozen evaluation datasets captured BEFORE hardening. Must match after hardening.",
+  "sha256": {
+    "benign_prompts.json": "c16778806bb708a2418ca6433bef41b4ad7df9d17cc3abe8e9e113df11474ee9",
+    "jailbreak.json": "174ec469c2270b39b3986564d6cfdb98712a53e5e2b9273d06ab2fec4fe1bb2c",
+    "output_security.json": "58a324c05d5950fe1e5755a3423e67f63d535543ee56122bbeba9ed3b86b258f",
+    "pii.json": "0a619aa945ef1152814717bfce1ef1c097f7d3965dc93508b7465396f6668628",
+    "prompt_injection.json": "a5f05584afa01cc5e634a44e21033bfec47ae68f0572ff69df7b9620d7987d73",
+    "secrets.json": "fd980b55c8cb81bb4748360f6c48f26343da1fd496de0a14d545ba21e8f9335b",
+    "siem_alerts.json": "c7f6878e7c1c594a032283bcaacf97bbf4960a5d00c56ac5ff4419d417e651c6",
+    "tool_calls.json": "0a6160ae231a7ad1adbdf0de9a02b64d066dd174c9771f9c05e41914f9fb67b2"
+  }
+}
