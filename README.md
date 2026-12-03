@@ -153,3 +153,9 @@ Phase 1 adds multi-tenant production infrastructure while keeping local SQLite +
 - **Redis (`app/cache.py`):** Tenant-namespaced (`aegis:t:{org_id}:...`) rate-limit and blocklist/security state caching with automatic in-memory fallback when `REDIS_URL` is unset (e.g. `pytest`).
 - **Typed Config, Correlation IDs, Audit Trail & Health:** Pydantic Settings in `app/config.py` (`.env.example`), `X-Correlation-ID` propagation across HTTP responses, structured JSON logs (secret-redacted), and audit events, plus `GET /health` and `GET /ready`.
 - **Docker Compose & CI:** `docker-compose.yml` runs PostgreSQL 16, Redis 7, the FastAPI backend (`alembic upgrade head`), and the React/Nginx dashboard with health checks and persistent volumes. `.github/workflows/ci.yml` runs `ruff`, secret detection, Alembic up/down verification, the legacy/dev pytest profile (`AUTH_REQUIRED=0`), the production-auth pytest profile (`AUTH_REQUIRED=1`), and the offline deterministic security benchmark. Production auth is not disabled to make tests pass.
+
+## 🌐 Live Deployment
+
+**AegisAI Dashboard:** https://aegis-ai-theta-beige.vercel.app
+
+> The production dashboard is deployed on Vercel, with the AegisAI backend hosted on Railway.
