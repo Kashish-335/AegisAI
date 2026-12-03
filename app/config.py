@@ -170,10 +170,16 @@ TI_CACHE_TTL_SEC = settings.TI_CACHE_TTL_SEC
 def get_database_url() -> str:
     """Resolve active SQLAlchemy database URL, respecting runtime overrides to DATABASE_URL or DB_PATH."""
     if DATABASE_URL != _INITIAL_DATABASE_URL:
-        return DATABASE_URL
-    if DB_PATH != _INITIAL_DB_PATH:
-        return _sqlite_url(DB_PATH)
-    return DATABASE_URL
+        url = DATABASE_URL
+    elif DB_PATH != _INITIAL_DB_PATH:
+        url = _sqlite_url(DB_PATH)
+    else:
+        url = DATABASE_URL
+
+    # Railway provides postgresql:// URLs; this project uses Psycopg 3.
+    if url.startswith("postgresql://"):
+        url = "postgresql+psycopg://" + url[len("postgresql://"):]
+    return url
 
 
 def is_production() -> bool:
