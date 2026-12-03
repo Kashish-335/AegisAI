@@ -227,7 +227,7 @@ export default function App() {
   const signIn = async (e) => {
     e.preventDefault();
     try {
-      const res = await api.login(email, password);
+      const res = await api.login(email, password, "kashish-aegisai");
       setUser(res.user);
       setPassword("");
       setAuthErr("");
